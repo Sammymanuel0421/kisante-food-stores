@@ -2,10 +2,18 @@
   "name": "kisante-food-stores",
   "private": true,
   "scripts": {
-    "dev": "wrangler d1 migrations apply DB --local && wrangler dev",
-    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
     "test": "node test/run.mjs"
   },
-  "devDependencies": { "wrangler": "^4.0.0" },
-  "cloudflare": { "bindings": { "ADMIN_PASSWORD": { "description": "Your own password for approving stores. Use at least 12 characters and keep it private." } } }
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_PASSWORD": {
+        "description": "Your own password for approving stores. Use at least 12 characters and keep it private."
+      }
+    }
+  }
 }

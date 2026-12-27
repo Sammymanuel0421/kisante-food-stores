@@ -1,3 +1,5 @@
+import { setup } from './schema.js';
+
 const KINDS = ['Eatery or carinderia', 'Sari-sari store', 'Mini mart', 'Bakery or sweets', 'Fruits and vegetables', 'Meat and fish', 'Cafe and snacks', 'Resort', 'Home kitchen', 'Other'];
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 class Bad extends Error { constructor(message, status = 400) { super(message); this.status = status; } }
@@ -110,7 +112,7 @@ async function api(req, env) {
 
 export default {
   async fetch(req, env) {
-    try { return await api(req, env); }
+    try { await setup(env.DB); return await api(req, env); }
     catch (e) { if (e instanceof Bad) return json({ error: e.message }, e.status); console.error(e); return json({ error: 'Something went wrong. Try again.' }, 500); }
   },
 };

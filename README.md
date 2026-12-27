@@ -4,12 +4,10 @@ A public website for finding and ordering from food stores in Kisante, Makilala,
 
 ## Put it online
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Sammymanuel0421/kisante-food-stores)
-
-1. Create a free Cloudflare account.
-2. Press the button above and connect your GitHub account when asked.
-3. Replace `change-me` in **ADMIN_PASSWORD** with your own password of at least 12 characters. Admin sign-in stays off until you do.
-4. Press deploy. Cloudflare creates the database and gives you the website link.
+1. Sign in to https://dash.cloudflare.com (a free account is enough) and confirm your email address if asked.
+2. Open **Workers & Pages**, select **Create application**, then **GitHub**, and choose this repository.
+3. Keep the name `kisante-food-stores` and the deploy command `npx wrangler deploy`. Leave the build command empty. Select **Save and Deploy**.
+4. Open the new project, then **Settings** > **Variables and Secrets**. Add a **Secret** named `ADMIN_PASSWORD` with your own password of at least 12 characters, and deploy the change.
 
 ## Run it
 
