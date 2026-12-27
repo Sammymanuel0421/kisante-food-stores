@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kisante food stores</title>
+<meta name="description" content="Find food stores in Kisante, Makilala, North Cotabato. See the address, contact number and mini map, and order by call or text.">
+<link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffc31f">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c120c);--ink:light-dark(#2a1508,#fbeedd);--mut:light-dark(#6d5646,#c9b09b);--sun:light-dark(#ffc31f,#e9a900);--red:light-dark(#c92a1b,#d8402f);--line:light-dark(#e6d9c8,#46331f);--soft:light-dark(#fff3cf,#2d1f13);--land:light-dark(#f6ecd6,#2a1d13);--kis:light-dark(#ffe28a,#4b3614);--road:light-dark(#fff,#8a6b48);--water:light-dark(#5aa9cf,#2f6f8f);--link:light-dark(#a81f12,#ff9c88)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px}h3{font-size:21px}
+p{margin:0}
+header{background:var(--sun);color:#2a1508;padding:18px max(16px,3vw);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+button,.btn{font:700 16px/1.2 Mukta,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.go{background:var(--red);border-color:var(--red);color:#fff}
+header .go{background:#c92a1b;border-color:#c92a1b}
+:focus-visible{outline:3px solid light-dark(#0b63a5,#8fd0ff);outline-offset:2px}
+input,select,textarea{font:16px/1.4 Mukta,sans-serif;width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label{display:block;font-weight:600}label small,.mut{color:var(--mut);font-weight:400;font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#map{height:calc(100dvh - 90px);min-height:420px;position:sticky;top:0}
+.map{position:relative;overflow:hidden;background:var(--land);touch-action:none;cursor:grab;user-select:none}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:5}
+.zoom button{width:44px;padding:0;background:var(--bg);font-size:22px}
+.src{position:absolute;left:0;bottom:0;background:var(--bg);font-size:13px;padding:1px 8px;z-index:5;color:var(--mut)}
+.pin{position:absolute;left:0;top:0;padding:0;border:0;min-height:0;width:44px;height:44px;margin:-40px 0 0 -22px;background:none}
+.pin svg{position:static;width:32px;height:40px}.pin svg path{fill:var(--red);stroke:#fff;stroke-width:2}.pin.on{z-index:3}.pin.on svg{width:42px;height:50px}
+.lab{position:absolute;left:0;top:0;pointer-events:none;font-weight:700;font-size:14px;line-height:1.1;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land)}
+.lab.pl{font-weight:400;color:var(--mut)}
+#side{padding:20px max(16px,3vw) 60px 24px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,170px);gap:8px;margin-bottom:8px}
+.store{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:16px 0;border-bottom:2px solid var(--line);align-items:center}
+.store .tel{font-weight:700;font-size:19px}
+.tag{display:inline-block;background:var(--soft);border-radius:6px;padding:0 8px;font-size:14px;font-weight:600}
+.warn{background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0}
+a{color:var(--link)}
+footer{padding-top:24px;display:grid;gap:10px;justify-items:start}.empty{padding:28px 0}
+dialog{border:0;border-radius:16px;padding:0;width:min(720px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#1c0f06b0}
+.top{display:flex;justify-content:space-between;align-items:start;gap:12px;background:var(--sun);color:#2a1508;padding:16px 20px;position:sticky;top:0;z-index:8}
+.top button{border-color:#2a1508;color:#2a1508}
+.in{padding:18px 20px;display:grid;gap:14px}
+.mini{height:230px;border-radius:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.big{font:800 30px/1.1 "Baloo 2",sans-serif}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+.item span:first-child{flex:1}.qty{display:flex;gap:4px;align-items:center}.qty button{width:44px;padding:0}.qty b{width:28px;text-align:center}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 96px 44px;gap:8px;margin-top:8px}.mrow button{padding:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.45 Mukta,sans-serif;background:var(--soft);border-radius:10px;padding:12px 14px;margin:0}
+.chk{display:flex;gap:10px;align-items:start}.chk input{width:24px;min-height:24px;flex:none;accent-color:var(--red)}
+.err{color:var(--link);font-weight:700}.err:empty{display:none}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;border:0;width:max-content;max-width:calc(100vw - 32px);margin:0;inset-block-start:auto;z-index:20}
+#toast button{border-color:var(--bg);color:var(--bg);margin-left:10px}
+[hidden]{display:none!important}
+@media(max-width:699px){main{display:block}#map{height:42dvh;min-height:290px;position:relative}#side{padding:16px}.filters{grid-template-columns:minmax(0,1fr) 130px}}
+</style></head><body>
+<header><div><h1>Kisante food stores</h1><p>Makilala, North Cotabato 9401, Philippines</p></div><button class="go" id="add">Register a store</button></header>
+<main><div id="map" class="map" aria-label="Map of Kisante"></div>
+<section id="side"><div class="filters"><input id="q" type="search" placeholder="Search store, food or purok" aria-label="Search store, food or purok"><select id="kind" aria-label="Kind of store"></select></div>
+<p class="mut" id="count">Loading stores…</p><p class="warn" id="note" hidden></p><div id="list"></div>
+<footer class="mut"><p>Orders go from your phone straight to the store. Your name and delivery address stay on your phone and are never sent to this website.</p><p>A store owner can edit or remove a listing with their store code.</p><button id="adm">Site admin</button></footer></section></main>
+
+<dialog id="view" aria-labelledby="vn"><div class="top"><div><h2 id="vn"></h2><p id="vk"></p></div><button id="vx">Close</button></div>
+<div class="in"><p class="warn" id="vw" hidden></p>
+<div class="two"><div><h3>Address</h3><p id="va"></p><p class="mut" id="vh"></p><p><a id="vd" target="_blank" rel="noopener">Directions in Google Maps</a></p></div><div><h3>Order by phone</h3><p class="big" id="vt"></p><div class="row" style="margin-top:8px"><a class="btn go" id="vc">Call</a><button id="vp">Copy number</button></div></div></div>
+<div class="map mini" id="vm" aria-label="Mini map of this store"></div>
+<div><h3>Your order</h3><div id="vi"></div></div>
+<label id="freeL" for="free">What do you want to order?<textarea id="free" rows="2" placeholder="For example: 2 rice, 1 adobo"></textarea></label>
+<div class="two"><label for="cn">Your name<input id="cn" autocomplete="name"></label><label for="ca">Deliver to, or “pick up”<input id="ca" placeholder="Purok and landmark"></label></div>
+<pre id="msg"></pre>
+<div class="row"><a class="btn go" id="vs">Text this order</a><button id="vo">Copy order</button></div>
+<p class="mut">Your order goes from your own phone straight to the store. Wait for the store to reply before you count on it.</p>
+<div class="row"><button id="ve">Edit store</button><button id="vr">Delete store</button><button class="go" id="vapp" hidden>Approve store</button></div></div></dialog>
+
+<dialog id="edit" aria-labelledby="en"><form id="f" novalidate><div class="top"><h2 id="en">Register a store</h2><button type="button" id="ex">Close</button></div>
+<div class="in"><div class="two"><label for="f-name">Store name<input id="f-name" maxlength="80"></label><label for="f-kind">Kind of store<select id="f-kind"></select></label></div>
+<div class="two"><label for="f-purok">Purok or sitio<input id="f-purok" maxlength="60" placeholder="Purok 1A"></label><label for="f-street">Street and landmark<input id="f-street" maxlength="120" placeholder="National Highway, near the church"></label></div>
+<p class="mut">Kisante, Makilala, North Cotabato 9401 is added for you.</p>
+<div class="two"><label for="f-phone">Contact number for orders<input id="f-phone" type="tel" inputmode="tel" maxlength="20" placeholder="09XX XXX XXXX"></label><label for="f-hours">Open hours <small>optional</small><input id="f-hours" maxlength="80" placeholder="Daily, 6 AM to 8 PM"></label></div>
+<div><label>Exact spot <small id="pinT">Tap the map where the store stands.</small></label><button type="button" id="here" style="margin:6px 0">I am at the store, use my location</button><div class="map mini" id="fm" style="height:290px" aria-label="Tap to place the store"></div></div>
+<div><h3>Food and prices</h3><div id="menu"></div><button type="button" id="more" style="margin-top:8px">Add food</button></div>
+<label class="chk" for="f-del"><input type="checkbox" id="f-del"><span>This store delivers</span></label>
+<label class="chk" for="f-ok"><input type="checkbox" id="f-ok"><span>The store owner agreed to show this address and number to the public</span></label>
+<input id="website" name="website" hidden tabindex="-1" autocomplete="off">
+<p class="err" id="ferr" role="alert"></p><div class="row"><button class="go" id="save">Save store</button></div></div></form></dialog>
+<dialog id="ask" aria-labelledby="an"><form id="af"><div class="top"><h2 id="an"></h2><button type="button" id="ax">Close</button></div><div class="in"><label for="ai"><span id="al"></span><input id="ai" autocomplete="off"></label><p class="err" id="aerr" role="alert"></p><div class="row"><button class="go">Continue</button></div></div></form></dialog>
+<dialog id="done" aria-labelledby="dn"><div class="top"><h2 id="dn">Store sent for approval</h2></div><div class="in"><p>It appears to customers after the site admin checks it. Save this store code. You need it to change your food, prices or number.</p><p class="big" id="dc"></p><div class="row"><button class="go" id="dcopy">Copy code</button><button id="dx">I saved it</button></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/geo.js"></script><script src="/app.js"></script>
+</body></html>
